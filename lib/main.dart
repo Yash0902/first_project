@@ -33,9 +33,9 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
 
-  void _incrementCounter() {
+  void _incrementCounter(int a) {
     setState(() {
-      _counter++;
+      _counter = a;
     });
   }
 
@@ -63,22 +63,24 @@ class _MyHomePageState extends State<MyHomePage> {
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             Row(
-              mainAxisAlignment:MainAxisAlignment.spaceBetween,
+              mainAxisAlignment:MainAxisAlignment.spaceEvenly,
               children: [
                 FloatingActionButton(
-                onPressed: _incrementCounter,
+                onPressed:(){
+                  _incrementCounter(10);
+                },
                 tooltip: 'Increment',
                 child: const Icon(Icons.add),
               ),
-              // SizedBox(width: 50,),
-              FloatingActionButton(
-                onPressed: _decreaseCounter,
-                tooltip: 'decrease',
-                child: const Icon(Icons.delete)
-              )
             ],)
           ],
         ),
+
+      ),
+      floatingActionButton:   FloatingActionButton(
+          onPressed: _decreaseCounter,
+          tooltip: 'decrease',
+          child: const Icon(Icons.delete)
       ),
     );
   }

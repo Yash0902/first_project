@@ -4,12 +4,12 @@ class Login extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body:Container(
-         width: 100,
-         height: 100,
-         child:Text("hello world", style: TextStyle(),),
-      )
-    );
+       return Scaffold(
+          appBar: AppBar(
+               title: Text("Login"),
+          ),
+         body:Row(
+         ),
+       );
   }
 }
